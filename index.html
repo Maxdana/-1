@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Теорія ймовірності</title>
+</head>
+<body>
+
+<h2>Обчислення ймовірності</h2>
+
+<input id="total" placeholder="Кількість товару"><br><br>
+<input id="defective" placeholder="Кількість бракованого"><br><br>
+<input id="taken" placeholder="Кількість взятих деталей"><br><br>
+<input id="checked" placeholder="Кількість бракованих для перевірки"><br><br>
+
+<button onclick="calculate()">Обчислити</button>
+
+<h3 id="result"></h3>
+
+<script>
+function C(n, k) {
+    let r = 1;
+    for (let i = 1; i <= k; i++) {
+        r = r * (n - i + 1) / i;
+    }
+    return r;
+}
+
+function calculate() {
+    let total = +document.getElementById("total").value;
+    let defective = +document.getElementById("defective").value;
+    let taken = +document.getElementById("taken").value;
+    let checked = +document.getElementById("checked").value;
+
+    let good = total - defective;
+
+    let P = C(defective, checked) *
+            C(good, taken - checked) /
+            C(total, taken);
+
+    document.getElementById("result").innerText =
+        "Ймовірність: " + (P * 100).toFixed(2) + "%";
+}
+</script>
+
+</body>
+</html>
